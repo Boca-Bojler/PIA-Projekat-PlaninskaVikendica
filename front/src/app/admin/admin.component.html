@@ -1,0 +1,53 @@
+<main class="d-flex flex-wrap gap-4 justify-content-center p-3 pt-5">
+    <div class="d-flex flex-column align-items-center gap-2 p-3 bg-light rounded mw-100 h-min-content">
+        <h2>Korisnici</h2>
+        <div class="w-100 overflow-x-auto">
+            <table>
+                <tr>
+                    <th class="p-2 border-end">Korisnicko ime</th>
+                    <th class="p-2 border-end">Ime</th>
+                    <th class="p-2 border-end">Prezime</th>
+                    <th class="p-2 border-end">I-mejl adresa</th>
+                    <th class="p-2">Status</th>
+                </tr>
+                @for(u of users; track u.username) {
+                    <tr>
+                        <td class="border-top p-2 border-end">{{u.username}}</td>
+                        <td class="border-top p-2 border-end">{{u.firstname}}</td>
+                        <td class="border-top p-2 border-end">{{u.lastname}}</td>
+                        <td class="border-top p-2 border-end">{{u.email}}</td>
+                        <td class="border-top p-2 text-capitalize" [class.yellow] = "u.status == 'na čekanju'" 
+                        [class.red] = "u.status == 'deaktiviran'" [class.green] = "u.status == 'aktiviran'" 
+                        [class.gray] = "u.status == 'odbijen'">{{u.status}}</td>
+                        <td class="p-2">
+                            @if(u.status != "odbijen") {
+                                <button (click) = updateUser(u.username) class="btn-blue p-1 rounded">Ažuriraj</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+    <div class="d-flex flex-column align-items-center gap-2 p-3 bg-light rounded mw-100 h-min-content">
+        <h2>Vikendice</h2>
+        <div class="w-100 overflow-x-auto">
+            <table>
+                <tr>
+                    <th class="p-2 border-end">Naziv</th>
+                    <th class="p-2 border-end">Mesto</th>
+                    <th class="p-2 border-end">Vlasnik</th>
+                    <th class="p-2">Ocena</th>
+                </tr>
+                @for(v of vikendice; track v.name) {
+                    <tr [class.bad] = "v.badReviews">
+                        <td class="border-top p-2 border-end">{{v.name}}</td>
+                        <td class="border-top p-2 border-end">{{v.place}}</td>
+                        <td class="border-top p-2 border-end">{{v.owner}}</td>
+                        <td class="border-top p-2">{{v.average || "Nema ocena"}}</td>   
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</main>

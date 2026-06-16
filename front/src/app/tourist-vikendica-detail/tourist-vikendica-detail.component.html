@@ -1,0 +1,139 @@
+<main class="d-flex flex-column p-3 gap-5 align-items-center">
+    <div class="d-flex flex-column align-items-center gap-2">
+        <h1><i>{{name}}</i></h1>
+        <div class="w-300 h-300 position-relative rounded overflow-hidden">
+            <div class="d-flex flex-column position-absolute start-0 h-100 justify-content-center user-select-none">
+                <div class="rounded-end opacity-75 arrow bg-dark z-1 text-white p-1"
+                    (click)="rotateImg(-1)">&lt;</div>
+            </div>
+            <div class="d-flex flex-column position-absolute end-0 h-100 justify-content-center user-select-none">
+                <div class="rounded-start opacity-75 arrow bg-dark z-1 text-white p-1"
+                    (click)="rotateImg(1)">&gt;</div>
+            </div>
+            @for(img of vikendica.gallery; track img; let i = $index) {
+                <div [class.opacity-0]="i!=imgIndex" class="position-absolute h-100 w-100 top-0 start-0 transition">
+                    <img src="{{img}}" class="h-100 w-100 object-fit-cover">
+                </div>
+            }
+        </div>
+    </div>
+    <div class="d-flex gap-3 flex-wrap justify-content-around pt-3 w-100">
+        <div class="d-flex flex-column gap-2 bg-light rounded p-3 h-min-content">
+            <h2 class="border-bottom border-2">O vikendici</h2>
+            <table>
+                <tr>
+                    <th class="border-0 border-end border-2 p-2 text-end">Mesto</th>
+                    <td class="p-2">{{vikendica.place}}</td>
+                </tr>
+                <tr>
+                    <th class="border-0 border-end border-2 p-2 text-end">Dodatne usluge</th>
+                    <td class="p-2">{{vikendica.services}}</td>
+                </tr>
+                <tr>
+                    <th class="border-0 border-end border-2 p-2 text-end">Cenovnik za odrasle(Leto)</th>
+                    <td class="p-2">{{vikendica.adultPrice}}({{vikendica.adultPriceSummer}})rsd</td>
+                </tr>
+                <tr>
+                    <th class="border-0 border-end border-2 p-2 text-end">Cenovnik za decu(Leto)</th>
+                    <td class="p-2">{{vikendica.childPrice}}({{vikendica.childPriceSummer}})rsd</td>
+                </tr>
+                <tr>
+                    <th class="border-0 border-end border-2 p-2 text-end">Kontakt telefon</th>
+                    <td class="p-2">{{vikendica.phone}}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="d-flex flex-column gap-2 bg-light rounded p-3 h-min-content">
+            <h2 class="border-bottom border-2">Recenzije</h2>
+            <div class="w-100 overflow-x-auto">
+            <table>
+                <tr>
+                    <th class="p-2 border-end">Turista</th>
+                    <th class="p-2 border-end">Ocena</th>
+                    <th class="p-2">Komentar</th>
+                </tr>
+                @for(r of vikendica.reviews; track r) {
+                    <tr>
+                        <td class="border-top p-2 border-end">{{r.tourist}}</td>
+                        <td class="border-top p-2 border-end">{{r.grade}}</td>
+                        <td class="border-top p-2">{{r.comment}}</td>  
+                    </tr>
+                }
+            </table>
+        </div>
+        </div>
+    </div>
+    <div class="d-flex flex-column p-3 rounded bg-light gap-2">
+        <h2 class="border-bottom border-2">Rezerviši</h2>
+        <div class="position-relative payment">
+            <div class="d-flex flex-column gap-2 justify-content-between position-absolute w-100 h-100 top-0 start-0 transition" 
+            [class.hide] = "paymentPage">
+                <table>
+                    <tr>
+                        <th class="p-2 py-4">Vreme početka:</th>
+                        <td class="p-2 py-4"><input type="datetime-local" class="rounded" name="start" [(ngModel)] = "start"></td>
+                    </tr>
+                    <tr>
+                        <th class="p-2 py-4">Vreme završetka:</th>
+                        <td class="p-2 py-4"><input type="datetime-local" class="rounded" name="end" [(ngModel)] = "end"></td>
+                    </tr>
+                    <tr>
+                        <th class="p-2 py-4">Broj odraslih:</th>
+                        <td class="p-2 py-4"><input type="number" class="rounded" name="adultCnt" [(ngModel)] = "adultCnt"></td>
+                    </tr>
+                    <tr>
+                        <th class="p-2 py-4">Broj dece:</th>
+                        <td class="p-2 py-4"><input type="number" class="rounded" name="childCnt" [(ngModel)] = "childCnt"></td>
+                    </tr>
+                </table>
+                <div class="d-flex gap-2 justify-content-end">
+                    <button class="btn-success rounded text-white" (click) = "toPayment()">Na plaćanje</button>
+                </div>
+            </div>
+
+        
+            <div class="d-flex flex-column gap-2 justify-content-between position-absolute w-100 h-100 top-0 start-0 transition" 
+            [class.hide] = "!paymentPage">
+                <table>
+                    <tr>
+                        <th class="p-2">Vikendica:</th>
+                        <td class="p-2">{{vikendica.name}}</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Vreme početka:</th>
+                        <td class="p-2">{{start | date: "dd-MM-yyyy HH:mm"}}</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Vreme završetka:</th>
+                        <td class="p-2">{{end | date: "dd-MM-yyyy HH:mm"}}</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Broj odraslih:</th>
+                        <td class="p-2">{{adultCnt}}</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Broj dece:</th>
+                        <td class="p-2">{{childCnt}}</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Cena:</th>
+                        <td class="p-2">{{price}},00rsd</td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Broj kartice:</th>
+                        <td class="p-2"><input type="text" class="rounded" name="card" [(ngModel)] = "card"></td>
+                    </tr>
+                    <tr>
+                        <th class="p-2">Napomene:</th>
+                        <td class="p-2"><textarea name="disclaimer" class="rounded" [(ngModel)] = "disclaimer" maxlength="500"></textarea></td>
+                    </tr> 
+                </table>
+                <div class="d-flex gap-2 justify-content-end">
+                    <button class="btn-primary rounded text-white" (click) = "back()">Nazad</button>
+                    <button class="btn-success rounded text-white" (click) = "reserve()">Rezerviši</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</main>

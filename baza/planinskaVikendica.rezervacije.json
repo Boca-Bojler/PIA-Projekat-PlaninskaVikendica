@@ -1,0 +1,200 @@
+[{
+  "_id": {
+    "$oid": "68b430ec4b41360dffbaed26"
+  },
+  "name": "Kopaonički kutak",
+  "reserveDate": {
+    "$date": "2025-08-20T11:24:28.096Z"
+  },
+  "start": {
+    "$date": "2025-09-03T14:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-07T06:30:00.000Z"
+  },
+  "guest": "neba",
+  "adultCnt": 2,
+  "childCnt": 2,
+  "disclaimer": "",
+  "price": 49920,
+  "status": "na čekanju",
+  "owner": "zika"
+},
+{
+  "_id": {
+    "$oid": "68b435afe867e6f453a9de03"
+  },
+  "name": "Spa Brvnara Golija",
+  "reserveDate": {
+    "$date": "2025-08-31T11:44:47.654Z"
+  },
+  "start": {
+    "$date": "2025-10-22T12:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-10-25T07:30:00.000Z"
+  },
+  "guest": "neba",
+  "adultCnt": 2,
+  "childCnt": 0,
+  "disclaimer": "Da li je moguć ulaz pre 14h ukoliko je smeštaj prazan tog dana?",
+  "price": 35640,
+  "status": "prihvaćeno",
+  "owner": "viktor"
+},
+{
+  "_id": {
+    "$oid": "68b43d83c49566db56010bf5"
+  },
+  "name": "Spa Brvnara Golija",
+  "reserveDate": {
+    "$date": "2025-08-31T12:18:11.751Z"
+  },
+  "start": {
+    "$date": "2025-09-04T13:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-06T07:30:00.000Z"
+  },
+  "guest": "cepa",
+  "adultCnt": 4,
+  "childCnt": 0,
+  "disclaimer": "",
+  "price": 47520,
+  "status": "odbijeno",
+  "owner": "viktor",
+  "reason": "Renoviranje"
+},
+{
+  "_id": {
+    "$oid": "68b45108fdac51741258106c"
+  },
+  "name": "Koliba Panorama",
+  "reserveDate": {
+    "$date": "2025-08-29T13:41:28.750Z"
+  },
+  "start": {
+    "$date": "2025-09-03T12:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-06T06:40:00.000Z"
+  },
+  "guest": "cepa",
+  "adultCnt": 4,
+  "childCnt": 1,
+  "disclaimer": "Koliko ima parking mesta?",
+  "price": 76500,
+  "status": "prihvaćeno",
+  "owner": "veljko"
+},
+{
+  "_id": {
+    "$oid": "68b45150fdac517412581077"
+  },
+  "name": "Koliba Panorama",
+  "reserveDate": {
+    "$date": "2025-08-31T13:42:40.076Z"
+  },
+  "start": {
+    "$date": "2025-09-02T13:42:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-06T04:42:00.000Z"
+  },
+  "guest": "mika",
+  "adultCnt": 2,
+  "childCnt": 0,
+  "disclaimer": "",
+  "price": 44240,
+  "status": "odbijeno",
+  "owner": "veljko",
+  "reason": ""
+},
+{
+  "_id": {
+    "$oid": "68b45aca91c7d7f0c9625703"
+  },
+  "name": "Seoska Kuća Radost",
+  "reserveDate": {
+    "$date": "2025-08-31T14:23:06.248Z"
+  },
+  "start": {
+    "$date": "2025-09-05T14:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-08T06:30:00.000Z"
+  },
+  "guest": "bogi",
+  "adultCnt": 2,
+  "childCnt": 1,
+  "disclaimer": "",
+  "price": 23880,
+  "status": "prihvaćeno",
+  "owner": "veljko"
+},
+{
+  "_id": {
+    "$oid": "68b45ba891c7d7f0c962570a"
+  },
+  "name": "Kuća Pored Potoka",
+  "reserveDate": {
+    "$date": "2025-08-31T14:26:48.543Z"
+  },
+  "start": {
+    "$date": "2025-09-18T12:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-22T06:30:00.000Z"
+  },
+  "guest": "bogi",
+  "adultCnt": 2,
+  "childCnt": 2,
+  "disclaimer": "",
+  "price": 58720,
+  "status": "prihvaćeno",
+  "owner": "milos"
+},
+{
+  "_id": {
+    "$oid": "68b45c8691c7d7f0c9625725"
+  },
+  "name": "Kuća u Dolini Borova",
+  "reserveDate": {
+    "$date": "2025-08-22T14:30:30.185Z"
+  },
+  "start": {
+    "$date": "2025-09-10T14:30:00.000Z"
+  },
+  "end": {
+    "$date": "2025-09-13T05:00:00.000Z"
+  },
+  "guest": "pera",
+  "adultCnt": 3,
+  "childCnt": 0,
+  "disclaimer": "",
+  "price": 15390,
+  "status": "prihvaćeno",
+  "owner": "milos"
+},
+{
+  "_id": {
+    "$oid": "68b45f7091c7d7f0c9625761"
+  },
+  "name": "Brvnara Vrh Tare",
+  "reserveDate": {
+    "$date": "2025-08-31T14:42:56.069Z"
+  },
+  "start": {
+    "$date": "2025-10-23T14:00:00.000Z"
+  },
+  "end": {
+    "$date": "2025-10-28T08:50:00.000Z"
+  },
+  "guest": "jovana",
+  "adultCnt": 2,
+  "childCnt": 0,
+  "disclaimer": "",
+  "price": 57300,
+  "status": "na čekanju",
+  "owner": "zika"
+}]

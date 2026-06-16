@@ -1,0 +1,70 @@
+<main class="d-flex flex-column p-3 gap-3">
+    <div class="d-flex flex-column align-items-center gap-3">
+        <h1 >{{vikendica.name}}</h1>
+        <div class="d-flex p-3 justify-content-around gap-3 flex-wrap">
+            <table class="h-min-content">
+                <tr>
+                    <th class="p-2">Naziv:</th>
+                    <td class="p-2"><input type="text" name="name" class="w-300 rounded" [(ngModel)] = "noviPodaci.name" 
+                        (input) = "checkForChanges()"></td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Mesto:</th>
+                    <td class="p-2"><input type="text" name="place" class="w-300 rounded" [(ngModel)] = "noviPodaci.place"
+                        (input) = "checkForChanges()"> </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Kontakt telefon:</th>
+                    <td class="p-2"><input type="text" name="phone" class="w-300 rounded" [(ngModel)] = "noviPodaci.phone" 
+                        (input) = "checkForChanges()"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Dodatne usluge:</th>
+                    <td class="p-2"><input type="text" name="services" class="w-300 rounded" [(ngModel)] = "noviPodaci.services"
+                        (input) = "checkForChanges()"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za odrasle:</th>
+                    <td class="p-2"><input type="number" name="adultPrice" class="w-300 rounded" [(ngModel)] = "noviPodaci.adultPrice"
+                        (input) = "checkForChanges()"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za odrasle leti:</th>
+                    <td class="p-2"><input type="number" name="adultPriceSummer" class="w-300 rounded" [(ngModel)] = "noviPodaci.adultPriceSummer"
+                        (input) = "checkForChanges()"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za decu:</th>
+                    <td class="p-2"><input type="number" name="childPrice" class="w-300 rounded" [(ngModel)] = "noviPodaci.childPrice"
+                        (input) = "checkForChanges()"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za decu leti:</th>
+                    <td class="p-2"><input type="number" name="childPriceSummer" class="w-300 rounded" [(ngModel)] = "noviPodaci.childPriceSummer"
+                        (input) = "checkForChanges()"></td>
+                </tr>
+            </table>
+            <div class="d-flex flex-column gap-2">
+                <div class="overflow-y-auto scrollbar-hide gallery rounded bg-dark">
+                    <div class="d-flex flex-wrap gap-3 p-3">
+                        @for(img of noviPodaci.gallery; track img; let i = $index) {
+                            <div class="w-150 h-150 rounded position-relative overflow-hidden">
+                                <div class="position-absolute p-1 m-1 top-0 end-0 rounded bg-dark opacity-50 remove text-white"
+                                        (click) = "removePhoto(i)">
+                                    <img src="/images/remove.png" width="15px">
+                                </div>
+                                <img [src]="img" class="h-100 w-100 object-fit-cover">
+                            </div>
+                        }
+                    </div>
+                </div>
+                <input #imgInput type="file" (change) = "onFileSelected($event)" class="text-transparent">
+                <div class="d-flex justify-content-end align-items-center gap-2">
+                    <button [class.opacity-0] = "!active" [disabled] = "!active" class="btn-primary rounded text-white py-1 px-2 fs-5" (click) = "undo()">Odustani</button>
+                    <button class="btn-success rounded text-white py-1 px-2 fs-5" [disabled] = "!active" (click) = "updateInfo()">Ažuriraj</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</main>

@@ -1,0 +1,71 @@
+<main class="d-flex flex-wrap gap-3 p-3 pt-5 justify-content-center">
+    <div class="d-flex flex-column gap-3 p-4 bg-light rounded h-min-content mw-100">
+        <div class="d-flex gap-3 flex-wrap">
+            <input type="text" placeholder="Naziv" [(ngModel)] = "searchName">
+            <input type="text" placeholder="Mesto" [(ngModel)] = "searchPlace">
+        </div>
+        <table> 
+            <tr class="border-bottom border-dark-subtle">
+                <th class="p-2 clickable border-dark-subtle border-end" (click) = "toggleSort('name')">
+                    <div class="d-flex justify-content-between">
+                    <span>Naziv</span>
+                    <span [class.rotate] = "!ascending" class="arrow" [class.opacity-0] = "sortField != 'name'">^</span>
+                    </div>
+                </th >
+                <th class="p-2 clickable border-dark-subtle border-end" (click) = "toggleSort('place')">
+                    <div class="d-flex justify-content-between">
+                    <span>Mesto</span>
+                    <span [class.rotate] = "!ascending" class="arrow" [class.opacity-0] = "sortField != 'place'">^</span>
+                    </div>
+                </th>
+                <th class="p-2 clickable" (click) = "toggleSort('average')">
+                    <div class="d-flex justify-content-between">
+                    <span>Ocena</span>
+                    <span [class.rotate] = "!ascending" class="arrow" [class.opacity-0] = "sortField != 'average'">^</span>
+                    </div>
+                </th>
+            </tr>
+            @for(v of vikendiceSearch(); let i = $index; track v.name) {
+                <tr>    
+                    <td class="p-2 border-end border-dark-subtle"><a [href]="'/turista-vikendica-detaljno;name='+v.name">{{v.name}}</a></td>
+                    <td class="p-2 border-end border-dark-subtle">{{v.place}}</td>
+                    <td class="p-2">
+                        <div class="d-flex gap-1 align-items-center">
+                            @if(!v.average) {
+                                Nema ocena
+                            }
+                            @else {
+                                @for(j of [1,2,3,4,5]; track j) {
+                                    <div class="mb-1">
+                                        <svg width="24" height="24" viewBox="0 0 24 24"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                        <clipPath [attr.id]="'clip-'+i+'-'+j">
+                                            <rect x="0" y="0" [attr.width]="calcWidth(v.average, j)" height="24" />
+                                        </clipPath>
+                                        <polygon points="12 2 15.09 8.26 22 9.27 
+                                                        17 14.14 18.18 21.02 
+                                                        12 17.77 5.82 21.02 
+                                                        7 14.14 2 9.27 8.91 8.26 12 2"
+                                                fill="gold"
+                                                [attr.clip-path]="'url(#clip-'+i+'-'+j+')'" />
+                                        <polygon points="12 2 15.09 8.26 22 9.27 
+                                                        17 14.14 18.18 21.02 
+                                                        12 17.77 5.82 21.02 
+                                                        7 14.14 2 9.27 8.91 8.26 12 2"
+                                                fill="none"
+                                                stroke="black"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                }
+                                <span>{{v.average}}</span>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</main>    

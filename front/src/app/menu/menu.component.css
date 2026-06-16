@@ -1,0 +1,39 @@
+.navbar {
+    background-color: #f8f9fa !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.navbar-brand {
+
+    color: #2d3a4b !important;
+    margin: 0 !important;
+}
+
+.navbar-item {
+    -moz-transition: all .2s ease-in;
+    -o-transition: all .2s ease-in;
+    -webkit-transition: all .2s ease-in;
+    transition: all .2s ease-in;
+    flex-shrink: 0;
+}
+
+.navbar-item:hover {
+
+    background-color: #ec8e75;
+    cursor: pointer;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+@media screen and (max-width:992px) {
+
+    .h-68 {
+        height: 40px;
+    }
+    .navbar-brand {
+        padding-bottom: 0 !important;
+    }
+}
+

@@ -1,0 +1,12 @@
+.remove:hover {
+    cursor: pointer;
+    opacity: 1 !important;
+}
+
+.h-106 {
+    height: 106px;
+}
+
+.w-650 {
+    width: 650px;
+}

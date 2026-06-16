@@ -1,0 +1,35 @@
+<main class="d-flex flex-wrap gap-3 p-3 pt-5 justify-content-center">
+    <div class="d-flex flex-column gap-3 p-4 bg-light rounded h-min-content mw-100 overflow-x-auto">
+        <h3>Moje rezervacije</h3>
+        <table> 
+            <tr class="border-bottom border-dark-subtle">
+                <th class="p-2 border-dark-subtle border-end">Datum početka</th >
+                <th class="p-2 border-dark-subtle border-end">Datum kraja</th>
+                <th class="p-2 border-danger-subtle border-end">Vikendica</th>
+                <th class="p-2 border-danger-subtle border-end">Gost</th>
+                <th class="p-2 border-danger-subtle border-end">Broj odraslih</th>
+                <th class="p-2 border-danger-subtle border-end">Broj dece</th>
+                <th class="p-2 border-danger-subtle border-end">Cena</th>
+                <th class="p-2">Napomene</th>
+            </tr>
+            @for(r of mojeRezervacije; track r) {
+                <tr>    
+                    <td class="p-2 border-end border-dark-subtle">{{r.start | date: "dd-MM-yyyy"}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.end | date: "dd-MM-yyyy"}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.name}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.guestFirstname}} {{r.guestLastname}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.adultCnt}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.childCnt}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.price}}</td>
+                    <td class="p-2 border-end border-dark-subtle w-300">{{r.disclaimer}}</td>
+                    <td class="p-2">
+                        <button class="btn-blue p-1 rounded" (click) = "accept(r._id)">Prihvati</button>            
+                    </td>
+                    <td class="p-2">
+                        <button class="btn-red p-1 rounded" (click) = "reject(r._id)">Odbij</button>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</main>    

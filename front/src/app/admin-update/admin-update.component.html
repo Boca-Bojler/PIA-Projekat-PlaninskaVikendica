@@ -1,0 +1,100 @@
+<main class="d-flex flex-column align-items-center justify-content-center py-5 px-2">
+    <div class="d-flex gap-4 flex-wrap justify-content-center">
+        <div class="d-flex flex-column gap-1 pt-2 w-150">
+            <img [src] ="noviPodaci.photo || '/images/default.png'" class="w-100 h-auto rounded">
+            <input #imgInput type="file" (change) = "onFileSelected($event)" class="text-transparent" [disabled] = "u.status == 'na čekanju'">
+        </div>
+        <div class="d-flex flex-column gap-2">
+            <table>
+                <tr>
+                    <th class="p-2">Status:</th>
+                    <td class="p-2">
+                        <div class="d-flex justify-content-between gap-2">
+                            <span class="text-capitalize" [class.yellow] = "u.status == 'na čekanju'"
+                                [class.green] = "u.status == 'aktiviran'" [class.red] = "u.status == 'deaktiviran'">{{noviPodaci.status}}
+                            </span>
+                            <div class="d-flex justify-content-end gap-2">
+                                @if(u.status != "aktiviran") {
+                                    <div class="rounded-circle clickable position-relative">
+                                        <img src="images/checked.png" width="25px">
+                                        <div class="rounded-circle position-absolute h-100 w-100 top-0 start-0 darken" 
+                                            (click) = "changeStatus('aktiviran')">
+                                        </div>
+                                    </div>
+                                }
+                                @if(u.status == "na čekanju") {
+                                    <div class="rounded-circle clickable position-relative">
+                                        <img src="images/delete.png" width="25px">
+                                        <div class="rounded-circle position-absolute h-100 w-100 top-0 start-0 darken"
+                                        (click) = "changeStatus('odbijen')"></div>
+                                    </div>
+                                }
+                                @if(u.status == "aktiviran") {
+                                    <div class="rounded-circle clickable position-relative">
+                                        <img src="images/block.png" width="25px">
+                                        <div class="rounded-circle position-absolute h-100 w-100 top-0 start-0 darken"
+                                        (click) = "changeStatus('deaktiviran')"></div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Korisničko ime:</th>
+                    <td class="p-2">
+                        <input type="text" name="username" class="w-300 rounded" [(ngModel)] = "noviPodaci.username" disabled>
+                    </td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Lozinka:</th>
+                    <td class="p-2">
+                        <input type="password" name="password" class="w-300 rounded" [(ngModel)] = "noviPodaci.password" (input) = "checkForChanges()"
+                        [disabled] = "u.status == 'na čekanju'">
+                    </td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Ime:</th>
+                    <td class="p-2"><input type="text" name="firstname" class="w-300 rounded" [(ngModel)] = "noviPodaci.firstname" 
+                        (input) = "checkForChanges()" [disabled] = "u.status == 'na čekanju'"></td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Prezime:</th>
+                    <td class="p-2"><input type="text" name="lastname" class="w-300 rounded" [(ngModel)] = "noviPodaci.lastname"
+                        (input) = "checkForChanges()" [disabled] = "u.status == 'na čekanju'"> </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Adresa:</th>
+                    <td class="p-2"><input type="text" name="address" class="w-300 rounded" [(ngModel)] = "noviPodaci.address" 
+                        (input) = "checkForChanges()" [disabled] = "u.status == 'na čekanju'"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">I-mejl:</th>
+                    <td class="p-2">
+                        <input type="text" name="email" class="w-300 rounded" [(ngModel)] = "noviPodaci.email" disabled>
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Kontakt telefon:</th>
+                    <td class="p-2"><input type="text" name="phone" class="w-300 rounded" [(ngModel)] = "noviPodaci.phone"
+                        (input) = "checkForChanges()" [disabled] = "u.status == 'na čekanju'"></td>
+                </tr>
+                <tr>
+                    <th class="p-2">Broj kartice:</th>
+                    <td class="p-2 position-relative">
+                        <input type="text" name="card" class="w-300 rounded" [(ngModel)] = "noviPodaci.card" (input) = "onCardChange()"
+                        [disabled] = "u.status == 'na čekanju'">
+                        <div class="position-absolute start-0 top-100 h-100 px-2">
+                            <img src="{{img}}" height="22px">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="d-flex gap-2 px-2 justify-content-end">
+                <button [class.d-none] = "!active" class="btn-primary rounded text-white py-1 px-2" (click) = "undo()">Odustani</button>
+                <button class="btn-success rounded text-white py-1 px-2" [disabled] = "!active" (click) = "updateInfo()">Ažuriraj</button>
+            </div>
+        </div>
+    </div>
+</main>
+

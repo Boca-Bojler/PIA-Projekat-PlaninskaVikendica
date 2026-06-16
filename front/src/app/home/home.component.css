@@ -1,0 +1,22 @@
+.rotate {
+    transform: rotate(180deg);
+}
+
+.arrow {
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.hide {
+    opacity: 0;
+}
+
+.clickable:hover {
+    cursor: pointer;
+    background-color: #00000033;
+    transition: all 0.2s linear;
+}
+
+.clickable {
+    min-width: 0;
+}

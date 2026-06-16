@@ -1,0 +1,134 @@
+<main class="d-flex gap-5 flex-column align-items-center vw-100 p-3">
+    <div class="d-flex flex-column gap-3 px-4 mw-100 align-items-center">
+        <div class="d-flex flex-column p-4 bg-light rounded w-fit-content align-items-center">
+              <h3>Moje vikendice</h3>
+              <table>
+                <tr>
+                    <th class="border-end p-2">Naziv</th>
+                    <th class="border-end p-2">Mesto</th>
+                    <th class="p-2">Ocena</th>
+                </tr>
+                @for(m of mojeVikendice; let i = $index; track m.name) {
+                    <tr>
+                        <td class="p-2 border-top border-end">{{m.name}}</td>
+                        <td class="p-2 border-top border-end">{{m.place}}</td>
+                        <td class="p-2 border-top"> 
+                            <div class="d-flex gap-1 align-items-center">
+                                @if(!m.average) {
+                                    Nema ocena
+                                }
+                                @else {
+                                    @for(j of [1,2,3,4,5]; track j) {
+                                        <div class="mb-1">
+                                            <svg width="24" height="24" viewBox="0 0 24 24"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                            <clipPath [attr.id]="'clip-'+i+'-'+j">
+                                                <rect x="0" y="0" [attr.width]="calcWidth(m.average, j)" height="24" />
+                                            </clipPath>
+                                            <polygon points="12 2 15.09 8.26 22 9.27 
+                                                            17 14.14 18.18 21.02 
+                                                            12 17.77 5.82 21.02 
+                                                            7 14.14 2 9.27 8.91 8.26 12 2"
+                                                    fill="gold"
+                                                    [attr.clip-path]="'url(#clip-'+i+'-'+j+')'" />
+                                            <polygon points="12 2 15.09 8.26 22 9.27 
+                                                            17 14.14 18.18 21.02 
+                                                            12 17.77 5.82 21.02 
+                                                            7 14.14 2 9.27 8.91 8.26 12 2"
+                                                    fill="none"
+                                                    stroke="black"
+                                                    stroke-width="2"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+                                    }
+                                    <span>{{m.average}}</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="p-2">
+                            <button class="btn-blue p-1 rounded" (click) = "updateInfo(m.name)">Ažuriraj</button>            
+                        </td>
+                        <td class="p-2">
+                            <button class="btn-red p-1 rounded" (click) = "delete(m.name)">Obriši</button>
+                        </td>
+                    </tr>
+                }
+              </table>
+        </div>
+        <div class="d-flex flex-column gap-3 p-4 bg-light rounded mw-100 align-items-center">
+            <h3>Dodaj novu vikendicu</h3>
+            <table>
+                <tr>
+                    <th class="p-2">Naziv:</th>
+                    <td class="p-2"><input type="text" name="name" class="w-300 rounded" [(ngModel)] = "vikendica.name">
+                    </td> 
+                </tr>
+                <tr>
+                    <th class="p-2">Mesto:</th>
+                    <td class="p-2">
+                        <input type="text" name="place" class="w-300 rounded" [(ngModel)] = "vikendica.place">
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Kontakt telefon:</th>
+                    <td class="p-2">
+                        <input type="text" name="phone" class="w-300 rounded" [(ngModel)] = "vikendica.phone" >
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Dodatne usluge:</th>
+                    <td class="p-2">
+                        <input type="text" name="services" class="w-300 rounded" [(ngModel)] = "vikendica.services">
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za odrasle:</th>
+                    <td class="p-2">
+                        <input type="number" name="adultPrice" class="w-300 rounded" [(ngModel)] = "vikendica.adultPrice">
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za odrasle leti:</th>
+                    <td class="p-2">
+                        <input type="number" name="adultPriceSummer" class="w-300 rounded" [(ngModel)] = "vikendica.adultPriceSummer">
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za decu:</th>
+                    <td class="p-2">
+                        <input type="number" name="childPrice" class="w-300 rounded" [(ngModel)] = "vikendica.childPrice">
+                    </td>
+                </tr>
+                <tr>
+                    <th class="p-2">Cena za decu leti:</th>
+                    <td class="p-2">
+                        <input type="number" name="childPriceSummer" class="w-300 rounded" [(ngModel)] = "vikendica.childPriceSummer">
+                    </td>
+                </tr>
+            </table>
+            <div class="d-flex flex-column gap-2 w-100 mw-100">
+                <div class="overflow-x-auto rounded bg-dark mw-100 w-650">
+                    <div class="d-flex gap-2 p-2 h-106">
+                        @for(img of vikendica.gallery; track img; let i = $index) {
+                            <div class="hw-90 rounded position-relative overflow-hidden">
+                                <div class="d-flex justify-content-center align-items-center position-absolute m-1 
+                                top-0 end-0 rounded bg-dark opacity-50 remove text-white hw-20"
+                                        (click) = "removePhoto(i)">
+                                    <img src="/images/remove.png" height="8px">
+                                </div>
+                                <img [src]="img" class="h-100 w-100 object-fit-cover">
+                            </div>
+                        }
+                    </div>
+                </div>
+                <input #imgInput type="file" (change) = "onFileSelected($event)" class="text-transparent">
+            </div>
+            <div class="d-flex justify-content-end w-100 gap-2">
+                <button class="btn btn-blue rounded p-2 fs-5" (click) = "addVikendica()">Dodaj</button>
+            </div>
+        </div>
+    </div>
+   
+</main>

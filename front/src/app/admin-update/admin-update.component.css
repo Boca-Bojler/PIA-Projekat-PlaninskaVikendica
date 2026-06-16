@@ -1,0 +1,21 @@
+.yellow {
+    color: yellow
+}
+
+.green {
+    color: rgb(12, 150, 15)
+}
+
+.red {
+    color: red
+}
+
+.clickable:hover {
+
+    cursor: pointer;
+
+}
+
+.darken:hover {
+    background-color: #00000010;
+}

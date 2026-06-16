@@ -1,0 +1,28 @@
+<main class="d-flex flex-wrap gap-3 p-3 pt-5 justify-content-center">
+    <div class="d-flex flex-column gap-3 p-4 bg-light rounded h-min-content mw-100">
+        <h3>Moje rezervacije</h3>
+        <table> 
+            <tr class="border-bottom border-dark-subtle">
+                <th class="p-2 border-dark-subtle border-end">Datum početka</th >
+                <th class="p-2 border-dark-subtle border-end">Datum kraja</th>
+                <th class="p-2 border-danger-subtle border-end">Vikendica</th>
+                <th class="p-2 border-danger-subtle border-end">Mesto</th>
+                <th class="p-2">Status</th>
+            </tr>
+            @for(r of mojeRezervacije; track r) {
+                <tr>    
+                    <td class="p-2 border-end border-dark-subtle">{{r.start | date: "dd-MM-yyyy"}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.end | date: "dd-MM-yyyy"}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.name}}</td>
+                    <td class="p-2 border-end border-dark-subtle">{{r.place}}</td>
+                    <td class="p-2">{{r.status}}</td>
+                    @if(r.status == "odbijeno") {
+                        <td>
+                            <button class="p-1 btn-blue rounded" (click) = "rejectDetail(r.reason)">Detalji</button>
+                        </td>
+                    }
+                </tr>
+            }
+        </table>
+    </div>
+</main>    

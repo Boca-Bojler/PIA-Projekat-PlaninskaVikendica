@@ -1,0 +1,18 @@
+.arrow:hover {
+    opacity: 1 !important;
+    cursor: pointer;
+}
+.transition {
+    transition: all 0.2s ease;
+}
+
+.payment {
+    width: 436px;
+    height: 396px;
+
+}
+
+.hide {
+    opacity: 0;
+    pointer-events: none;
+}

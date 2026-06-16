@@ -1,0 +1,47 @@
+<main class="d-flex gap-5 flex-column align-items-center min-vw-100 pb-3">
+    <h1 class="fs-2 fw-bold pt-5">Dobrodošli na sajt Planinske vikendice!</h1>
+    <div class="d-flex justify-content-around w-100 flex-wrap gap-3 px-4">
+        <div class="d-flex flex-column p-4 bg-light rounded h-min-content">
+            <p class="fs-3">O nama:</p>
+            <ul class="fs-4">
+                <li>Preko {{vlasnikCnt}} registrovanih vlasnika vikendice!</li>
+                <li>Preko {{last24hours}} vikendica rezervisano u poslednja 24 sata!</li>
+                <li>Preko {{last7days}} vikendica rezervisano u poslednjih 7 dana!</li>
+                <li>Preko {{last30days}} vikendica rezervisano u poslednjih mesec dana!</li>
+            </ul>            
+        </div>
+        <div class="d-flex flex-column gap-3 p-4 bg-light rounded h-min-content mw-100">
+            <div class="d-flex gap-3 flex-wrap">
+                <input type="text" placeholder="Naziv" [(ngModel)] = "searchNaziv">
+                <input type="text" placeholder="Mesto" [(ngModel)] = "searchMesto">
+            </div>
+            <table>
+                <tr class="border-bottom border-dark-subtle">
+                    <th class="p-2 clickable border-dark-subtle border-end" (click) = "toggleSort('naziv')">
+                        <div class="d-flex justify-content-between">
+                        <span>Naziv</span>
+                    
+                        <span [class.rotate] = "!ascending" class="arrow" [class.opacity-0] = "sortField != 'naziv'">^</span>
+        
+                        </div>
+                    </th >
+                    <th class="p-2 clickable" (click) = "toggleSort('mesto')">
+                        <div class="d-flex justify-content-between">
+                        <span>Mesto</span>
+                     
+                        <span [class.rotate] = "!ascending" class="arrow" [class.opacity-0] = "sortField != 'mesto'">^</span>
+                        
+                        </div>
+                    </th>
+                </tr>
+                @for(v of vikendiceSearch(); track v.name) {
+                    <tr>    
+                        <td class="p-2 border-end border-dark-subtle">{{v.name}}</td>
+                        <td class="p-2">{{v.place}}</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+   
+</main>

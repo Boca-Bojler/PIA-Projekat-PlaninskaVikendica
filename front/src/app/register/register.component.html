@@ -1,0 +1,67 @@
+<main class="d-flex flex-column align-items-center justify-content-center p-5">
+    <div class="bg-image"><div></div></div> 
+    <form class="d-flex flex-column gap-2 align-items-center px-5 py-4 bg-light rounded">
+        <h1 class="fw-bolder">Registracija</h1>
+        <div class="d-flex flex-column gap-1">
+            <label >Korisničko ime:</label>
+            <input type="text" class="w-300" name="username" [(ngModel)] = "u.username">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label >Lozinka:</label>
+            <input type="password" class="w-300" name="password" [(ngModel)] = "u.password">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label >Ime:</label>
+            <input type="text" class="w-300" name="firstname" [(ngModel)] = "u.firstname">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label >Prezime:</label>
+            <input type="text" class="w-300" name="lastname" [(ngModel)] = "u.lastname">
+        </div>
+        <div class="d-flex w-100">
+            <label>Pol:</label>
+            <div class="d-flex justify-content-center gap-4 w-100">
+                <div class="d-flex align-items-center gap-1">
+                    <input type="radio" name="gender" [(ngModel)] = "u.gender" value="M" id="M">
+                    <label for="M">M </label>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <input type="radio" name="gender" [(ngModel)] = "u.gender" value="Z" id="Z">
+                    <label for="Z">Z</label>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label>Adresa:</label>
+            <input type="text" class="w-300" name="address" [(ngModel)] = "u.address">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label>Telefon:</label>
+            <input type="text" class="w-300" name="phone" [(ngModel)] = "u.phone">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label >Email:</label>
+            <input type="text" class="w-300" name="email" [(ngModel)] = "u.email">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label >Profilna slika:</label>
+            <input type="file" class="w-300" (change) = "onFileSelected($event)">
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <div class="d-flex justify-content-between">
+                <label >Broj kreditne kartice:</label>
+                <img src="{{img}}" height="25px">
+            </div>
+            <input type="text" class="w-300" name="card" [(ngModel)] = "u.card"  (input) = onCardChange()>
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <label>Tip korisnika</label>
+            <select name="tip" class="w-300" [(ngModel)] = "u.type">
+                <option value="turista">Turista</option>
+                <option value="vlasnik">Vlasnik vikendice</option>
+            </select>
+        </div>
+        <button class="mt-3 btn btn-success" (click) = "register()">Registruj se</button>
+        <span>{{message}}</span>
+    </form>       
+</main>
